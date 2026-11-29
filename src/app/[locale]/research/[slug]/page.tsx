@@ -86,6 +86,8 @@ export default async function PaperPage({
           live={paper.pdf}
           viewSourceLabel="View source"
           tryItOutLabel="Read the paper"
+          award={paper.certificate}
+          awardLabel="View the Best Paper certificate"
         />
       </header>
 

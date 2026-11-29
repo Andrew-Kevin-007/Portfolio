@@ -8,13 +8,18 @@ export function ProjectLinks({
   live,
   viewSourceLabel,
   tryItOutLabel,
+  award,
+  awardLabel,
 }: {
   github?: string;
   live?: string;
   viewSourceLabel: string;
   tryItOutLabel: string;
+  /** link to an award certificate; rendered only when set */
+  award?: string;
+  awardLabel?: string;
 }) {
-  if (!github && !live) return null;
+  if (!github && !live && !award) return null;
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -37,14 +42,21 @@ export function ProjectLinks({
           </svg>
         </a>
       )}
-      {live && (
+      {live && <PillLink href={live} label={tryItOutLabel} />}
+      {award && awardLabel && <PillLink href={award} label={awardLabel} />}
+    </div>
+  );
+}
+
+function PillLink({ href, label }: { href: string; label: string }) {
+  return (
         <a
-          href={live}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-2 rounded-full border border-hairline px-4 py-2 text-monosm text-text-2 transition-colors duration-300 hover:border-hairline-strong hover:text-text-1"
         >
-          {tryItOutLabel}
+          {label}
           <svg
             width="11"
             height="11"
@@ -62,7 +74,5 @@ export function ProjectLinks({
             />
           </svg>
         </a>
-      )}
-    </div>
   );
 }
