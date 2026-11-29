@@ -30,6 +30,8 @@ export type Paper = {
   /** verified links only — omitted until live */
   pdf?: string;
   github?: string;
+  /** award certificate (verified link only — omitted until live) */
+  certificate?: string;
   /** Co-authors besides the site owner, who is always first author here. */
   coAuthors?: { name: string; url?: string }[];
 };
@@ -43,7 +45,7 @@ export const papers: Paper[] = [
       "A pre-registered study separating the two ways low-resource text fails knowledge graph population, and testing whether translating to English fixes either.",
     domain: "multilingual NLP",
     status: "accepted",
-    github: "https://github.com/Andrew-Kevin-007/translation-repairs-relations",
+    github: "https://github.com/Andrew-Kevin-007/indic-kg-low-resource-penalty",
     oneLiner:
       "A pre-registered study of what translation does and does not fix when populating Wikidata from eight Indic languages.",
     dek: "Populating a knowledge base from low-resource text fails in two different ways, and standard evaluation scores them as one number. This paper separates them, then tests whether translating to English fixes either.",
@@ -133,8 +135,9 @@ export const papers: Paper[] = [
     metaDescription:
       "What does an LLM scheduler forfeit when it cannot read the prompt to guess response length? Less than expected.",
     domain: "cloud scheduling",
-    status: "accepted",
+    status: "best paper award",
     github: "https://github.com/Andrew-Kevin-007/content-blind-scheduling",
+    certificate: "https://drive.google.com/file/d/1O0J9HkHXKLQDPj_sdgcNP1OlmjQi2Sgo/view",
     coAuthors: [{ name: "Kavita Sri", url: "https://github.com/KavitaSri06" }],
     oneLiner:
       "What LLM inference scheduling loses when it cannot read the prompt, measured on 44.1M real Azure production requests. It is less than the literature assumed.",
@@ -185,7 +188,7 @@ export const papers: Paper[] = [
       },
       {
         kind: "p",
-        text: "Accepted at ICCCIoT-2026, Track 4 (Blockchain, Cloud Computing and Big Data Analytics), 24 to 25 September 2026. Co-authored with [Kavita Sri](https://github.com/KavitaSri06).",
+        text: "Presented at ICCCIoT-2026 (IEEE Madras Section), Track 4 (Blockchain, Cloud Computing and Big Data Analytics), 24 to 25 September 2026, where it received the **Best Paper Award**. IEEE proceedings publication is pending. Co-authored with [Kavita Sri](https://github.com/KavitaSri06).",
       },
       {
         kind: "next",
