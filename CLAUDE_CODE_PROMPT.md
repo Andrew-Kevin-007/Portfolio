@@ -113,7 +113,7 @@ spring standard). Hide on scroll-down, spring-reveal on scroll-up. NOTE: /after-
 /now are NOT in the nav — they are discovered via About page and footer (deliberate
 curiosity mechanics).
 
-**Footer (all pages):** socials (GitHub, LinkedIn, email, Instagram) · `Chennai · HH:MM IST`
+**Footer (all pages):** socials (GitHub, LinkedIn, email) · `Chennai · HH:MM IST`
 live clock · EN|DE · theme · "© 2026 · built by hand" · short-hash easter egg linking to the
 site repo [CONFIRM repo public].
 

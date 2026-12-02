@@ -39,8 +39,6 @@ const sameAs = () =>
     SOCIAL.github,
     SOCIAL.linkedin,
     SOCIAL.x,
-    SOCIAL.instagram,
-    SOCIAL.facebook,
     SOCIAL.dailydev,
     SCHOLAR.orcid,
     SCHOLAR.googleScholar,
