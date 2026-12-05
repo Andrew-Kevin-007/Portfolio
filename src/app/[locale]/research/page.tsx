@@ -20,6 +20,19 @@ export async function generateMetadata({
   };
 }
 
+const TALKS: { title: string; where: string; when: string }[] = [
+  {
+    title: "Decomposing the Low-Resource Penalty in Indic Knowledge Graph Population",
+    where: "SPELLL 2026 · oral",
+    when: "18 Dec 2026",
+  },
+  {
+    title: "Quantifying the Cost of Content-Blindness in LLM Inference Scheduling",
+    where: "ICCCIoT-2026 · best paper award",
+    when: "24 Sep 2026",
+  },
+];
+
 const OPEN_QUESTIONS: { q: string; a: string }[] = [
   {
     q: "who owns a refactor?",
@@ -40,6 +53,14 @@ const OPEN_QUESTIONS: { q: string; a: string }[] = [
   {
     q: "how much of infrastructure is secretly a pricing problem?",
     a: "More than anyone admits. Rate limits, quotas, priority classes, retry budgets — each is a price refusing to call itself one. See contention as a market and half of infrastructure design turns out to be economics in a trench coat.",
+  },
+  {
+    q: "when two models agree, should you believe them?",
+    a: "Agreement is cheap evidence. Models trained on overlapping data can fail the same way, so two matching answers may share one mistake. QUORUM treats a contradiction as a reason to look closer rather than a vote to count, and only a corroborated contradiction costs an agent its stake. The open part is independence: how different do two models have to be before their agreement means anything?",
+  },
+  {
+    q: "when does more context make a model less accurate?",
+    a: "QUORUM was built on a bet that more context is not more accuracy: it splits a task into small batches, runs each in a fresh context and cross-checks the results, instead of handing everything to one long prompt. The bet held up in a demo, which proves very little. What is still missing is a rule for where the split should fall before the batches lose the context they actually needed.",
   },
 ];
 
@@ -132,11 +153,26 @@ export default async function ResearchPage({
           ))}
           <div className="border-t border-hairline" />
         </div>
+      </section>
+
+      {/* Talks — where the papers were, or will be, presented */}
+      <section className="mt-20">
         <Reveal>
-          <p className="mt-4 text-monosm text-text-3">
-            Full publication list available on request.
-          </p>
+          <p className="mb-4 text-monosm uppercase text-text-3">Talks</p>
         </Reveal>
+        <div>
+          {TALKS.map((talk, i) => (
+            <Reveal key={talk.title} delay={i * 0.06}>
+              <div className="flex flex-col gap-2 border-t border-hairline py-6 sm:flex-row sm:items-baseline sm:justify-between">
+                <p className="text-bodylg text-text-1">{talk.title}</p>
+                <span className="shrink-0 text-monosm text-text-3">
+                  {talk.where} · {talk.when}
+                </span>
+              </div>
+            </Reveal>
+          ))}
+          <div className="border-t border-hairline" />
+        </div>
       </section>
 
       {/* Open questions — the part that matters */}

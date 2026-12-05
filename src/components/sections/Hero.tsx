@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Parallax } from "@/components/studio/Parallax";
 import { SocialIcons } from "@/components/shell/SocialIcons";
+import { SOCIAL } from "@/content/site";
 
 const enter = (delay: number) => ({
   animation: "page-in 0.9s cubic-bezier(0.16,1,0.3,1) both",
@@ -15,6 +16,7 @@ const enter = (delay: number) => ({
  */
 export async function Hero() {
   const t = await getTranslations("home");
+  const tf = await getTranslations("footer");
 
   return (
     <section className="relative flex min-h-[92svh] items-center overflow-hidden">
@@ -43,8 +45,20 @@ export async function Hero() {
             })}
           </p>
 
-          <div className="mt-11" style={enter(620)}>
+          {/* CV sits in the social row as plain text, not a button: present
+              for a reader who looks, quiet for one who doesn't */}
+          <div className="mt-11 flex items-center gap-1" style={enter(620)}>
             <SocialIcons className="-ml-2.5" hoverEffect={false} />
+            {/* same 42px chip and gap as the icons, so the rhythm holds; caps
+                sit high in their line box, hence the 1px optical nudge */}
+            <a
+              href={SOCIAL.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-chip-static translate-y-px text-meta leading-none transition-colors duration-300 hover:text-text-1"
+            >
+              {tf("cv")}
+            </a>
           </div>
         </div>
       </Parallax>

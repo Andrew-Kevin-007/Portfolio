@@ -15,8 +15,6 @@ export const SOCIAL = {
   github: "https://github.com/Andrew-Kevin-007",
   linkedin: "https://www.linkedin.com/in/kevinandrewa/",
   x: "https://x.com/beyondaphelion7",
-  instagram: "https://www.instagram.com/beyond.aphelion_/",
-  facebook: "https://www.facebook.com/profile.php?id=100029972854839",
   dailydev: "https://daily.dev/beyondaphelion",
   cv: "/kevin-andrew-cv.pdf",
 } as const;
