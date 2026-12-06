@@ -36,7 +36,7 @@
     "heroL2": "I'm Kevin Andrew",
     "lede": "I run on caffeine, playlists, and \"what if?\" Most days you'll find me designing, building, researching, or convincing myself that starting another side project is a good idea. If an idea keeps me awake at night, it's probably worth building.",
     "selectWork": "For the nerds",
-    "allWork": "View blog",
+    "ragArticle": "Read The Biggest Misconception About RAG",
     "workKeynote": "If you're still here, you'll probably enjoy these too",
     "workKeynoteBody": "Just a few corners of the internet where I read, write, learn, and occasionally disappear for a few hours.",
     "featuredTitle": "Featured",
@@ -54,6 +54,10 @@
     "doorsEdithBody": "A legion of builders that runs itself.",
     "doorsEdithSub": "Build. Contribute. Evolve.",
     "now2": "<b>Two papers</b> accepted in 2026, with IEEE and Springer."
+  },
+  "languageNotes": {
+    "research": "Research is published in English.",
+    "writing": "Essays are published in English."
   },
   "work": {
     "title": "Work",
@@ -96,6 +100,7 @@
     "expectNotice5": "I'll probably say, \"What if we tried this instead?\" at least once.",
     "expectContactLabel": "Reach out to connect or collaborate.",
     "copyToClipboard": "Copy to Clipboard",
+    "copyFailed": "Couldn’t copy the address. You can reach me on the <contact>contact page</contact>.",
     "copied": "Copied",
     "afterHoursHeading": "After Hours",
     "afterHoursTag": "Football. Sketching. Bad playlists. Wherever the next flight goes.",

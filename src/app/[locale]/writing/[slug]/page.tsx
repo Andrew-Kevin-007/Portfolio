@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { essays, getEssay } from "@/content/writing";
 import { Rich } from "@/lib/rich";
 import { Reveal } from "@/components/motion/Reveal";
+import { LanguageNote } from "@/components/sections/LanguageNote";
 import { englishOnlyAlternates } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/shell/ArticleJsonLd";
 
@@ -57,6 +58,7 @@ export default async function EssayPage({
           {essay.published} · {essay.minutes} min
         </p>
         <h1 className="mt-4 max-w-[24ch] text-display">{essay.title}</h1>
+        <LanguageNote locale={locale} section="writing" />
       </header>
 
       <div className="mt-14 space-y-6">

@@ -22,6 +22,7 @@ export function Nav() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const lastY = useRef(0);
 
   // Hide on scroll down, spring back on scroll up
@@ -43,22 +44,31 @@ export function Nav() {
   }, [pathname]);
 
   useEffect(() => {
-    // While the overlay is open, the page behind it must be unreachable —
-    // visually (overflow) AND for keyboard/screen readers (inert).
+    if (!open) return;
+
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
     const behind = [
       document.getElementById("main"),
       document.querySelector("footer"),
     ];
-    if (open) {
-      window.__lenis?.stop();
-      document.documentElement.style.overflow = "hidden";
-      behind.forEach((el) => el && (el.inert = true));
-    } else {
-      window.__lenis?.start();
-      document.documentElement.style.overflow = "";
-      behind.forEach((el) => el && (el.inert = false));
-    }
+    window.__lenis?.stop();
+    document.documentElement.style.overflow = "hidden";
+    behind.forEach((el) => el && (el.inert = true));
+    document.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    closeOnDesktop();
     return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
       window.__lenis?.start();
       document.documentElement.style.overflow = "";
       behind.forEach((el) => el && (el.inert = false));
@@ -71,6 +81,7 @@ export function Nav() {
   return (
     <>
       <header
+        onFocusCapture={() => setHidden(false)}
         className="fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         style={{
           transform: hidden && !open ? "translateY(-100%)" : "translateY(0)",
@@ -91,6 +102,7 @@ export function Nav() {
           <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 lg:px-10">
             <Link
               href="/"
+              onNavigate={() => setOpen(false)}
               className="text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
               aria-label={t("home")}
             >
@@ -123,7 +135,9 @@ export function Nav() {
             {/* Mobile trigger */}
             <div className="flex items-center gap-3 md:hidden">
               <button
+                ref={menuButton}
                 onClick={() => setOpen((v) => !v)}
+                aria-controls="mobile-menu"
                 aria-expanded={open}
                 aria-label={open ? t("close") : t("menu")}
                 className="flex h-9 w-9 flex-col items-center justify-center gap-[5px]"
@@ -148,6 +162,8 @@ export function Nav() {
 
       {/* Mobile overlay */}
       <div
+        id="mobile-menu"
+        inert={!open}
         className="fixed inset-0 z-30 flex flex-col justify-center bg-bg px-8 transition-opacity duration-[400ms] md:hidden"
         style={{
           opacity: open ? 1 : 0,
@@ -166,6 +182,8 @@ export function Nav() {
               >
                 <Link
                   href={href}
+                  onNavigate={() => setOpen(false)}
+                  aria-current={isActive(href) ? "page" : undefined}
                   className={`text-heading ${
                     isActive(href) ? "text-text-1" : "text-text-2"
                   }`}

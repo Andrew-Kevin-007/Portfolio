@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/Reveal";
+import { LanguageNote } from "@/components/sections/LanguageNote";
 import { papers } from "@/content/research";
 
 export async function generateMetadata({
@@ -74,12 +75,13 @@ export default async function ResearchPage({
   const t = await getTranslations("nav");
 
   return (
-    <div className="container-column pt-36 pb-8">
+    <div lang="en" className="container-column pt-36 pb-8">
       <header>
-        <h1 className="text-display">
+        <h1 lang={locale} className="text-display">
           {t("research")}
           <span className="text-text-3">.</span>
         </h1>
+        <LanguageNote locale={locale} section="research" />
         <p className="mt-5 max-w-[56ch] text-lede text-text-2">
           Formal work moves slowly and becomes visible only at the end. This
           page keeps score honestly: <strong>what's accepted, what's done,

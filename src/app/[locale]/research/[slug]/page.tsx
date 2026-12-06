@@ -8,6 +8,7 @@ import { NAME_VARIANTS } from "@/content/site";
 import { StudyBlocks } from "@/components/sections/StudyBlocks";
 import { ProjectLinks } from "@/components/sections/ProjectLinks";
 import { Reveal } from "@/components/motion/Reveal";
+import { LanguageNote } from "@/components/sections/LanguageNote";
 import { Rich } from "@/lib/rich";
 import { englishOnlyAlternates } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/shell/ArticleJsonLd";
@@ -70,6 +71,7 @@ export default async function PaperPage({
         <p className="mt-3 text-monosm text-text-3">
           {[NAME_VARIANTS[0], ...(paper.coAuthors?.map((c) => c.name) ?? [])].join(", ")}
         </p>
+        <LanguageNote locale={locale} section="research" />
         <p className="mt-5 max-w-[58ch] text-lede text-text-2">{paper.dek}</p>
         {relatedForPaper[slug] && (
           <p className="mt-6 max-w-[58ch] text-body text-text-2">

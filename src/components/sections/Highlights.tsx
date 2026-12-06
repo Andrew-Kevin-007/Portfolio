@@ -39,8 +39,8 @@ export async function Highlights() {
             rel="noopener noreferrer"
             className="group mt-8 inline-flex items-center gap-1.5 text-monosm text-text-3 transition-colors duration-300 hover:text-text-1"
           >
-            {t("allWork")}
-            <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+            {t("ragArticle")}
+            <span aria-hidden className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
               →
             </span>
           </a>

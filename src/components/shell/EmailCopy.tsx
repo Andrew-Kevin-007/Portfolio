@@ -1,36 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { EMAIL } from "@/content/site";
+import { Link } from "@/i18n/navigation";
 
-/** kevinandrew2559@gmail.com -> kevi******@gmail.com — enough to read as an
- * email, not enough to hand a scraper the real address. */
 function maskEmail(email: string): string {
   const [local, domain] = email.split("@");
   return `${local.slice(0, 4)}${"*".repeat(6)}@${domain}`;
 }
 
-/** Masked email + a button that copies the real address — the button is
- * the only thing that ever hands out the unmasked value. */
 export function EmailCopy() {
   const t = useTranslations("aboutPage");
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copied = status === "copied";
+
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setStatus("idle"), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setStatus("copied");
     } catch {
-      // clipboard API unavailable — nothing to fall back to here
+      setStatus("failed");
     }
   };
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      {/* A <span> has the "generic" role, which prohibits aria-label; the
-          masked text reads fine on its own and the button names the action. */}
       <span className="text-bodylg text-text-1">{maskEmail(EMAIL)}</span>
       <button type="button" onClick={handleCopy} className="pill shrink-0">
         {copied ? (
@@ -64,6 +65,13 @@ export function EmailCopy() {
         )}
         {copied ? t("copied") : t("copyToClipboard")}
       </button>
+      <p role="status" className={status === "failed" ? "basis-full text-meta text-text-2" : "sr-only"}>
+        {status === "failed" ? t.rich("copyFailed", {
+          contact: (label) => (
+            <Link href="/contact" className="underline underline-offset-4">{label}</Link>
+          ),
+        }) : copied && t("copied")}
+      </p>
     </div>
   );
 }

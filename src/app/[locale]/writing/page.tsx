@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/motion/Reveal";
+import { LanguageNote } from "@/components/sections/LanguageNote";
 import { essays } from "@/content/writing";
 
 export async function generateMetadata({
@@ -30,12 +31,13 @@ export default async function WritingPage({
   const t = await getTranslations("nav");
 
   return (
-    <div className="container-column pt-36 pb-8">
+    <div lang="en" className="container-column pt-36 pb-8">
       <header>
-        <h1 className="text-display">
+        <h1 lang={locale} className="text-display">
           {t("writing")}
           <span className="text-text-3">.</span>
         </h1>
+        <LanguageNote locale={locale} section="writing" />
         <p className="mt-5 max-w-[52ch] text-lede text-text-2">
           Notes to myself, published. Mostly about the gap between who you are
           and what you're building.
