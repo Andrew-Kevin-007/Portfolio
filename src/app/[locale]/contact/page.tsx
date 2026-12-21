@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
-import { EMAIL, SOCIAL, cvLinks } from "@/content/site";
+import { EMAIL, SCHOLAR, SOCIAL, cvLinks } from "@/content/site";
 import { Clock } from "@/components/shell/Clock";
 
 export async function generateMetadata({
@@ -77,6 +77,14 @@ export default async function ContactPage({
               className="text-body text-text-2 transition-colors duration-300 hover:text-text-1"
             >
               LinkedIn ↗
+            </a>
+            <a
+              href={SCHOLAR.orcid}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-body text-text-2 transition-colors duration-300 hover:text-text-1"
+            >
+              ORCID ↗
             </a>
             {cvLinks(locale).map(({ key, href }) => (
               <a
