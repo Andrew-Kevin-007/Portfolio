@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { NAME, SOCIAL, cvLinks } from "@/content/site";
+import { NAME, cvLinks } from "@/content/site";
 import { SocialIcons } from "./SocialIcons";
 import { Clock } from "./Clock";
 
@@ -55,14 +55,6 @@ export async function Footer() {
                   {t(key)}
                 </a>
               ))}
-              <a
-                href={SOCIAL.wellfound}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-3 transition-colors duration-300 hover:text-text-1"
-              >
-                Wellfound ↗
-              </a>
             </div>
           </div>
         </div>

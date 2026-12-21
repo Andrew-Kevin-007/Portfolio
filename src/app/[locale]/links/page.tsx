@@ -58,6 +58,11 @@ const groups: Group[] = [
         note: "My professional profile.",
       },
       {
+        label: "Wellfound",
+        href: SOCIAL.wellfound,
+        note: "My startup profile: experience, achievements and skills.",
+      },
+      {
         label: "X",
         href: SOCIAL.x,
         note: "Short updates while I build, under the handle Beyond Aphelion.",
