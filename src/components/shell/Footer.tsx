@@ -1,12 +1,13 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { NAME, SOCIAL } from "@/content/site";
+import { NAME, cvLinks } from "@/content/site";
 import { SocialIcons } from "./SocialIcons";
 import { Clock } from "./Clock";
 
 export async function Footer() {
   const t = await getTranslations("footer");
   const tn = await getTranslations("nav");
+  const locale = await getLocale();
 
   return (
     <footer className="mt-32 border-t border-hairline sm:mt-40">
@@ -43,14 +44,17 @@ export async function Footer() {
               ))}
             </nav>
             <div className="flex flex-col gap-2 text-meta">
-              <a
-                href={SOCIAL.cv}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text-3 transition-colors duration-300 hover:text-text-1"
-              >
-                {t("cv")}
-              </a>
+              {cvLinks(locale).map(({ key, href }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-3 transition-colors duration-300 hover:text-text-1"
+                >
+                  {t("cv")} · {t(key)}
+                </a>
+              ))}
             </div>
           </div>
         </div>

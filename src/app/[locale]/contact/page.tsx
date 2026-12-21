@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
-import { EMAIL, SOCIAL } from "@/content/site";
+import { EMAIL, SOCIAL, cvLinks } from "@/content/site";
 import { Clock } from "@/components/shell/Clock";
 
 export async function generateMetadata({
@@ -28,6 +28,7 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("contactPage");
+  const tf = await getTranslations("footer");
 
   return (
     <div className="container-column pt-36 pb-8">
@@ -77,14 +78,17 @@ export default async function ContactPage({
             >
               LinkedIn ↗
             </a>
-            <a
-              href={SOCIAL.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-body text-text-2 transition-colors duration-300 hover:text-text-1"
-            >
-              {t("cvLabel")} ↗
-            </a>
+            {cvLinks(locale).map(({ key, href }) => (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-body text-text-2 transition-colors duration-300 hover:text-text-1"
+              >
+                {t("cvLabel")} · {tf(key)} ↗
+              </a>
+            ))}
           </div>
         </Reveal>
         <Reveal delay={0.08}>

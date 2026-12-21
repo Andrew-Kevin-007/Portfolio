@@ -89,17 +89,17 @@ export default async function ResearchPage({
         </p>
       </header>
 
-      {/* Accepted */}
+      {/* Published and accepted */}
       <section className="mt-20">
         <Reveal>
-          <p className="mb-4 text-monosm uppercase text-text-3">Accepted</p>
+          <p className="mb-4 text-monosm uppercase text-text-3">Published &amp; accepted</p>
         </Reveal>
         <Reveal>
           <div className="rounded-2xl border border-hairline p-6 sm:p-8">
             <p className="max-w-[58ch] text-bodylg text-text-2">
-              <strong>Two papers accepted in 2026.</strong> One with IEEE, on
-              scheduling LLM inference without ever reading the prompt. One with
-              Springer, a pre-registered study of what translation does and does
+              <strong>Two papers in 2026.</strong> One accepted at IEEE, on
+              scheduling LLM inference without ever reading the prompt. One
+              published by Springer, a pre-registered study of what translation does and does
               not fix when populating Wikidata from eight Indic languages.
             </p>
             <p className="mt-4 text-monosm text-text-3">

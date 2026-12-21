@@ -29,7 +29,9 @@
   "footer": {
     "rights": "© 2026 Kevin Andrew",
     "built": "designed & built by hand",
-    "cv": "CV"
+    "cv": "CV",
+    "cvEurope": "Europe",
+    "cvIntl": "US & international"
   },
   "home": {
     "heroL1": "Hey,",
@@ -53,7 +55,7 @@
     "doorsEdithTitle": "edith",
     "doorsEdithBody": "A legion of builders that runs itself.",
     "doorsEdithSub": "Build. Contribute. Evolve.",
-    "now2": "<b>Two papers</b> accepted in 2026, with IEEE and Springer."
+    "now2": "<b>Two papers</b> in 2026: one published by Springer, one accepted at IEEE."
   },
   "languageNotes": {
     "research": "Research is published in English.",

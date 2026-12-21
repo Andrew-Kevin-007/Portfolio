@@ -11,12 +11,30 @@ export const SITE_URL = "https://www.kevinandrew.tech";
 export const NAME = "Kevin Andrew";
 export const EMAIL = "kevinandrew2559@gmail.com";
 
+/**
+ * The two CV editions. Placeholder: both serve the current CV until the
+ * regional PDFs are in public/; then only these two paths change. The old
+ * /kevin-andrew-cv.pdf stays published, since it is already in sent mail.
+ */
+const CV = {
+  cvEurope: "/kevin-andrew-cv.pdf",
+  cvIntl: "/kevin-andrew-cv.pdf",
+} as const;
+
+/** Both editions, the likelier one for the reader's locale first. */
+export function cvLinks(locale: string) {
+  const keys =
+    locale === "de"
+      ? (["cvEurope", "cvIntl"] as const)
+      : (["cvIntl", "cvEurope"] as const);
+  return keys.map((key) => ({ key, href: CV[key] }));
+}
+
 export const SOCIAL = {
   github: "https://github.com/Andrew-Kevin-007",
   linkedin: "https://www.linkedin.com/in/kevinandrewa/",
   x: "https://x.com/beyondaphelion7",
   dailydev: "https://daily.dev/beyondaphelion",
-  cv: "/kevin-andrew-cv.pdf",
 } as const;
 
 /**

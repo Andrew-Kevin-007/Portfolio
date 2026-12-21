@@ -29,7 +29,9 @@
   "footer": {
     "rights": "© 2026 Kevin Andrew",
     "built": "von Hand entworfen & gebaut",
-    "cv": "Lebenslauf"
+    "cv": "Lebenslauf",
+    "cvEurope": "Europa",
+    "cvIntl": "USA & international"
   },
   "home": {
     "heroL1": "Hey,",
@@ -53,7 +55,7 @@
     "doorsEdithTitle": "edith",
     "doorsEdithBody": "Eine Legion von Machern, die sich selbst am Laufen hält.",
     "doorsEdithSub": "Bauen. Beitragen. Weiterentwickeln.",
-    "now2": "<b>Zwei Paper</b> wurden 2026 angenommen, bei IEEE und Springer."
+    "now2": "<b>Zwei Paper</b> 2026: eins bei Springer erschienen, eins bei IEEE angenommen."
   },
   "languageNotes": {
     "research": "Meine Forschungsbeiträge erscheinen auf Englisch.",

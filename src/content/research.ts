@@ -44,7 +44,8 @@ export const papers: Paper[] = [
     metaDescription:
       "A pre-registered study separating the two ways low-resource text fails knowledge graph population, and testing whether translating to English fixes either.",
     domain: "multilingual NLP",
-    status: "accepted",
+    status: "published",
+    pdf: "https://doi.org/10.1007/978-3-032-47180-2_43",
     github: "https://github.com/Andrew-Kevin-007/indic-kg-low-resource-penalty",
     oneLiner:
       "A pre-registered study of what translation does and does not fix when populating Wikidata from eight Indic languages.",
@@ -120,7 +121,7 @@ export const papers: Paper[] = [
       },
       {
         kind: "p",
-        text: "Accepted at SPELLL 2026, Track 7, for publication by Springer in CCIS.",
+        text: "Presented at SPELLL 2026, Track 7, and published by Springer in CCIS vol. 3283, pp. 639–654, first online 14 December 2026. DOI: [10.1007/978-3-032-47180-2_43](https://doi.org/10.1007/978-3-032-47180-2_43).",
       },
       {
         kind: "next",
