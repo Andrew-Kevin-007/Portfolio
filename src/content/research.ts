@@ -30,8 +30,6 @@ export type Paper = {
   /** verified links only — omitted until live */
   pdf?: string;
   github?: string;
-  /** award certificate (verified link only — omitted until live) */
-  certificate?: string;
   /** Co-authors besides the site owner, who is always first author here. */
   coAuthors?: { name: string; url?: string }[];
 };
@@ -138,7 +136,6 @@ export const papers: Paper[] = [
     domain: "cloud scheduling",
     status: "best paper award",
     github: "https://github.com/Andrew-Kevin-007/content-blind-scheduling",
-    certificate: "https://drive.google.com/file/d/1O0J9HkHXKLQDPj_sdgcNP1OlmjQi2Sgo/view",
     coAuthors: [{ name: "Kavita Sri", url: "https://github.com/KavitaSri06" }],
     oneLiner:
       "What LLM inference scheduling loses when it cannot read the prompt, measured on 44.1M real Azure production requests. It is less than the literature assumed.",

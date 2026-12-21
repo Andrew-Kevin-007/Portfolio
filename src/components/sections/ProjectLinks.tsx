@@ -8,18 +8,13 @@ export function ProjectLinks({
   live,
   viewSourceLabel,
   tryItOutLabel,
-  award,
-  awardLabel,
 }: {
   github?: string;
   live?: string;
   viewSourceLabel: string;
   tryItOutLabel: string;
-  /** link to an award certificate; rendered only when set */
-  award?: string;
-  awardLabel?: string;
 }) {
-  if (!github && !live && !award) return null;
+  if (!github && !live) return null;
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -43,7 +38,6 @@ export function ProjectLinks({
         </a>
       )}
       {live && <PillLink href={live} label={tryItOutLabel} />}
-      {award && awardLabel && <PillLink href={award} label={awardLabel} />}
     </div>
   );
 }
