@@ -19,9 +19,12 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
  * script has to be added here first, or the browser will block it.
  * HSTS is already sent by the host (Vercel), so it is not repeated here.
  */
+// React's dev build uses eval() to rebuild stack traces; production never does.
+const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${devEval}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
