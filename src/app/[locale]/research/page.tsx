@@ -26,17 +26,12 @@ const SECTIONS = [
   { heading: "Case studies", entries: papers.filter((p) => !p.publication) },
 ];
 
-const TALKS: { title: string; where: string; when: string }[] = [
-  {
-    title: "Decomposing the Low-Resource Penalty in Indic Knowledge Graph Population",
-    where: "SPELLL 2026 · oral",
-    when: "18 Dec 2026",
-  },
-  {
-    title: "Quantifying the Cost of Content-Blindness in LLM Inference Scheduling",
-    where: "ICCCIoT-2026 · best paper award",
-    when: "24 Sep 2026",
-  },
+/** The same four, in the same words, as on the CV. */
+const INTERESTS = [
+  "Privacy-preserving LLM serving",
+  "Agent-aware KV caching",
+  "AI-agent safety",
+  "Low-resource NLP",
 ];
 
 const OPEN_QUESTIONS: { q: string; a: string }[] = [
@@ -94,6 +89,21 @@ export default async function ResearchPage({
         </p>
       </header>
 
+      <section className="mt-20">
+        <Reveal>
+          <p className="mb-4 text-monosm uppercase text-text-3">
+            Research interests
+          </p>
+          <ul className="grid border-b border-hairline sm:grid-cols-2 sm:gap-x-10">
+            {INTERESTS.map((interest) => (
+              <li key={interest} className="border-t border-hairline py-4 text-bodylg text-text-1">
+                {interest}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
       {/* Each entry opens its own detail page */}
       {SECTIONS.map(({ heading, entries }) => (
         <section key={heading} className="mt-20">
@@ -143,26 +153,6 @@ export default async function ResearchPage({
           </div>
         </section>
       ))}
-
-      {/* Talks — where the papers were, or will be, presented */}
-      <section className="mt-20">
-        <Reveal>
-          <p className="mb-4 text-monosm uppercase text-text-3">Talks</p>
-        </Reveal>
-        <div>
-          {TALKS.map((talk, i) => (
-            <Reveal key={talk.title} delay={i * 0.06}>
-              <div className="flex flex-col gap-2 border-t border-hairline py-6 sm:flex-row sm:items-baseline sm:justify-between">
-                <p className="text-bodylg text-text-1">{talk.title}</p>
-                <span className="shrink-0 text-monosm text-text-3">
-                  {talk.where} · {talk.when}
-                </span>
-              </div>
-            </Reveal>
-          ))}
-          <div className="border-t border-hairline" />
-        </div>
-      </section>
 
       {/* Open questions — the part that matters */}
       <section className="mt-20">
