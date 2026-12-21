@@ -12,12 +12,11 @@ export const NAME = "Kevin Andrew";
 export const EMAIL = "kevinandrew2559@gmail.com";
 
 /**
- * The two CV editions. Europe is a placeholder (the general CV) until its
- * PDF is in public/; then only that path changes. The old
- * /kevin-andrew-cv.pdf mirrors the international one: it is in sent mail.
+ * The two CV editions. The old /kevin-andrew-cv.pdf mirrors the international
+ * one: it is in sent mail.
  */
 const CV = {
-  cvEurope: "/kevin-andrew-cv.pdf",
+  cvEurope: "/kevin-andrew-cv-europe.pdf",
   cvIntl: "/kevin-andrew-cv-international.pdf",
 } as const;
 
