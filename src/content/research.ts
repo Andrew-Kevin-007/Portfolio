@@ -18,6 +18,8 @@ export type Paper = {
   domain: string;
   /** short status word for the card + header: "complete", "in progress" … */
   status: string;
+  /** a peer-reviewed paper, listed under Publications rather than Case studies */
+  publication?: boolean;
   /** one line for the recent-work list */
   oneLiner: string;
   /** the lede on the detail page */
@@ -43,6 +45,7 @@ export const papers: Paper[] = [
       "A pre-registered study separating the two ways low-resource text fails knowledge graph population, and testing whether translating to English fixes either.",
     domain: "multilingual NLP",
     status: "published",
+    publication: true,
     pdf: "https://doi.org/10.1007/978-3-032-47180-2_43",
     github: "https://github.com/Andrew-Kevin-007/indic-kg-low-resource-penalty",
     oneLiner:
@@ -135,6 +138,7 @@ export const papers: Paper[] = [
       "What does an LLM scheduler forfeit when it cannot read the prompt to guess response length? Less than expected.",
     domain: "cloud scheduling",
     status: "best paper award",
+    publication: true,
     github: "https://github.com/Andrew-Kevin-007/content-blind-scheduling",
     coAuthors: [{ name: "Kavita Sri", url: "https://github.com/KavitaSri06" }],
     oneLiner:

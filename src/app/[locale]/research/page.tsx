@@ -21,6 +21,11 @@ export async function generateMetadata({
   };
 }
 
+const SECTIONS = [
+  { heading: "Publications", entries: papers.filter((p) => p.publication) },
+  { heading: "Case studies", entries: papers.filter((p) => !p.publication) },
+];
+
 const TALKS: { title: string; where: string; when: string }[] = [
   {
     title: "Decomposing the Low-Resource Penalty in Indic Knowledge Graph Population",
@@ -89,73 +94,55 @@ export default async function ResearchPage({
         </p>
       </header>
 
-      {/* Published and accepted */}
-      <section className="mt-20">
-        <Reveal>
-          <p className="mb-4 text-monosm uppercase text-text-3">Published &amp; accepted</p>
-        </Reveal>
-        <Reveal>
-          <div className="rounded-2xl border border-hairline p-6 sm:p-8">
-            <p className="max-w-[58ch] text-bodylg text-text-2">
-              <strong>Two papers in 2026.</strong> One accepted at IEEE, on
-              scheduling LLM inference without ever reading the prompt. One
-              published by Springer, a pre-registered study of what translation does and does
-              not fix when populating Wikidata from eight Indic languages.
-            </p>
-            <p className="mt-4 text-monosm text-text-3">
-              read → <Link href="/research/indic-kg-population" className="underline decoration-hairline-strong underline-offset-4 transition-colors duration-300 hover:text-text-1">the Springer paper</Link> · <Link href="/research/content-blind-scheduling" className="underline decoration-hairline-strong underline-offset-4 transition-colors duration-300 hover:text-text-1">the IEEE paper</Link>
-            </p>
+      {/* Each entry opens its own detail page */}
+      {SECTIONS.map(({ heading, entries }) => (
+        <section key={heading} className="mt-20">
+          <Reveal>
+            <p className="mb-4 text-monosm uppercase text-text-3">{heading}</p>
+          </Reveal>
+          <div>
+            {entries.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.06}>
+                <Link
+                  href={`/research/${p.slug}`}
+                  className="group block border-t border-hairline py-6 transition-colors duration-300 hover:border-hairline-strong"
+                >
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                    <h2 className="text-title text-text-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
+                      {p.title}
+                    </h2>
+                    <span className="shrink-0 text-monosm text-text-3">
+                      {p.domain} · {p.status}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex items-start justify-between gap-6">
+                    <p className="max-w-[60ch] text-body text-text-2">
+                      {p.oneLiner}
+                    </p>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden
+                      className="mt-1 shrink-0 text-text-3 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-1"
+                    >
+                      <path
+                        d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+            <div className="border-t border-hairline" />
           </div>
-        </Reveal>
-      </section>
-
-      {/* Recent work — each paper opens its own detail page */}
-      <section className="mt-20">
-        <Reveal>
-          <p className="mb-4 text-monosm uppercase text-text-3">Recent work</p>
-        </Reveal>
-        <div>
-          {papers.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.06}>
-              <Link
-                href={`/research/${p.slug}`}
-                className="group block border-t border-hairline py-6 transition-colors duration-300 hover:border-hairline-strong"
-              >
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h2 className="text-title text-text-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-                    {p.title}
-                  </h2>
-                  <span className="shrink-0 text-monosm text-text-3">
-                    {p.domain} · {p.status}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-start justify-between gap-6">
-                  <p className="max-w-[60ch] text-body text-text-2">
-                    {p.oneLiner}
-                  </p>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    aria-hidden
-                    className="mt-1 shrink-0 text-text-3 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text-1"
-                  >
-                    <path
-                      d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-          <div className="border-t border-hairline" />
-        </div>
-      </section>
+        </section>
+      ))}
 
       {/* Talks — where the papers were, or will be, presented */}
       <section className="mt-20">
