@@ -10,6 +10,7 @@
  * - Links (PDF, code) stay undefined until each is verified live.
  */
 
+import { SITE_URL } from "@/content/site";
 import type { StudyBlock } from "@/content/work";
 
 export type Paper = {
@@ -47,7 +48,6 @@ export const papers: Paper[] = [
     status: "published",
     publication: true,
     pdf: "https://doi.org/10.1007/978-3-032-47180-2_43",
-    github: "https://github.com/Andrew-Kevin-007/indic-kg-low-resource-penalty",
     oneLiner:
       "A pre-registered study of what translation does and does not fix when populating Wikidata from eight Indic languages.",
     dek: "Populating a knowledge base from low-resource text fails in two different ways, and standard evaluation scores them as one number. This paper separates them, then tests whether translating to English fixes either.",
@@ -150,7 +150,7 @@ export const papers: Paper[] = [
       },
       {
         kind: "next",
-        text: "The benchmark, the audit protocol and the evaluation harness are public, with the pre-registration commit intact as the first entry in the repository's history. The half of the problem translation does not touch, canonicalizing an entity across scripts, is the one worth attacking next.",
+        text: `If you need the benchmark, the audit protocol or the evaluation harness, [get in touch](${SITE_URL}/contact). The half of the problem translation does not touch, canonicalizing an entity across scripts, is the one worth attacking next.`,
       },
     ],
   },
