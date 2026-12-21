@@ -36,8 +36,7 @@ export default async function ContactPage({
         <h1 className="max-w-[16ch] text-display">{t("title")}</h1>
         <p className="mt-6 max-w-[52ch] text-lede text-text-2">{t("body")}</p>
         <Reveal delay={0.05}>
-          <p className="mt-5 inline-flex items-center gap-2.5 text-monosm text-text-2">
-            <span aria-hidden>🟢</span>
+          <p className="mt-5 text-monosm text-text-2">
             {t("availability")}
           </p>
         </Reveal>
