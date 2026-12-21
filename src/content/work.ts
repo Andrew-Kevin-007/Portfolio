@@ -17,6 +17,8 @@ export type StudyBlock =
   | { kind: "quote"; text: string; cite?: string }
   | { kind: "decision"; title: string; body: string }
   | { kind: "stats"; items: { label: string; value: string; note: string }[] }
+  /** a graph or table from a paper; width and height are the file's own pixels */
+  | { kind: "figure"; src: string; alt: string; caption: string; width: number; height: number }
   | { kind: "next"; text: string };
 
 export type CaseStudy = {

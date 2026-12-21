@@ -104,6 +104,22 @@ export const papers: Paper[] = [
         ],
       },
       {
+        kind: "figure",
+        src: "/papers/kg-f1-by-language.webp",
+        width: 1359,
+        height: 864,
+        alt: "Relation-F1 and entity-F1 per language, direct against pivot, for both models",
+        caption: "Translating first (pivot) against direct extraction, per language and model. From the published chapter, © Springer Nature.",
+      },
+      {
+        kind: "figure",
+        src: "/papers/kg-table-3.webp",
+        width: 1467,
+        height: 596,
+        alt: "Table of Qwen3-8B relation-F1 by arm, gap recovery and verdict for five languages",
+        caption: "Qwen3-8B relation-F1 for the five languages with a measurable gap. From the published chapter, © Springer Nature.",
+      },
+      {
         kind: "p",
         text: "The verdict is mixed and the paper says so plainly. The confirmation criterion runs over the five Qwen3-8B languages that have a measurable baseline gap. All five move in the hypothesised direction, giving an exact one-sided sign test of p = .031, **which does not survive the conservative family correction applied across the decision table.**",
       },
@@ -114,6 +130,14 @@ export const papers: Paper[] = [
       {
         kind: "p",
         text: "The Qwen3-8B entity result is the one worth sitting with. Translation makes grounding worse, and decomposing the archived candidates attributes that to **retrieval rather than selection**: once the correct entity is retrieved at all, the model picks it in 92.9% to 99.5% of calls. Llama-3.1-8B-Instruct does not replicate the pattern, and its retrieval direction inverts.",
+      },
+      {
+        kind: "figure",
+        src: "/papers/kg-retrieval-recall.webp",
+        width: 1067,
+        height: 626,
+        alt: "Subject-candidate recall at 8 per language, direct against pivot, with the English control",
+        caption: "Where the entity loss comes from: the gold entity is retrieved less often after translation (Qwen3-8B). From the published chapter, © Springer Nature.",
       },
       {
         kind: "quote",
@@ -183,6 +207,22 @@ export const papers: Paper[] = [
           { label: "Oracle gap closed, conversation", value: "90.3%", note: "of the attainable improvement" },
           { label: "Oracle gap closed, code", value: "79.3%", note: "of the attainable improvement" },
         ],
+      },
+      {
+        kind: "figure",
+        src: "/papers/cb-table-1.webp",
+        width: 1450,
+        height: 413,
+        alt: "Table of latency and SLO attainment for each scheduling policy on both workloads",
+        caption: "Every policy at offered load 0.92, conversation and code workloads. From the camera-ready paper.",
+      },
+      {
+        kind: "figure",
+        src: "/papers/cb-latency-vs-load.webp",
+        width: 1630,
+        height: 630,
+        alt: "Mean normalised latency against offered load for each scheduling policy",
+        caption: "Mean normalised latency as load rises; error bars are one standard deviation. From the camera-ready paper.",
       },
       {
         kind: "p",
