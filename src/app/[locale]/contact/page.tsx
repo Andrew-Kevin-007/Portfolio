@@ -86,7 +86,7 @@ export default async function ContactPage({
                 rel="noopener noreferrer"
                 className="text-body text-text-2 transition-colors duration-300 hover:text-text-1"
               >
-                {t("cvLabel")} · {tf(key)} ↗
+                {tf(key)} ↗
               </a>
             ))}
           </div>

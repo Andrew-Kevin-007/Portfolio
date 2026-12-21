@@ -29,9 +29,8 @@
   "footer": {
     "rights": "© 2026 Kevin Andrew",
     "built": "designed & built by hand",
-    "cv": "CV",
-    "cvEurope": "Europe",
-    "cvIntl": "US & international"
+    "cvEurope": "CV · European Format",
+    "cvIntl": "Resume · US Format"
   },
   "home": {
     "heroL1": "Hey,",
@@ -122,7 +121,6 @@
     "emailLabel": "Write to",
     "emailCta": "Say hello.",
     "elsewhereLabel": "Elsewhere",
-    "cvLabel": "Curriculum vitae",
     "localTimeLabel": "It's currently"
   },
   "notFound": {

@@ -1,7 +1,6 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Parallax } from "@/components/studio/Parallax";
 import { SocialIcons } from "@/components/shell/SocialIcons";
-import { cvLinks } from "@/content/site";
 
 const enter = (delay: number) => ({
   animation: "page-in 0.9s cubic-bezier(0.16,1,0.3,1) both",
@@ -16,8 +15,6 @@ const enter = (delay: number) => ({
  */
 export async function Hero() {
   const t = await getTranslations("home");
-  const tf = await getTranslations("footer");
-  const locale = await getLocale();
 
   return (
     <section className="relative flex min-h-[92svh] items-center overflow-hidden">
@@ -46,26 +43,8 @@ export async function Hero() {
             })}
           </p>
 
-          {/* CVs sit in the social row as plain text, not buttons: present
-              for a reader who looks, quiet for one who doesn't */}
-          <div className="mt-11 flex flex-wrap items-center gap-x-4 gap-y-2" style={enter(620)}>
+          <div className="mt-11" style={enter(620)}>
             <SocialIcons className="-ml-2.5" hoverEffect={false} />
-            {/* caps sit high in their line box, hence the 1px optical nudge */}
-            <p className="flex translate-y-px items-center gap-3 text-meta leading-none">
-              <span className="text-text-3">{tf("cv")}</span>
-              {cvLinks(locale).map(({ key, href }) => (
-                <a
-                  key={key}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${tf("cv")}: ${tf(key)}`}
-                  className="py-3 text-text-2 transition-colors duration-300 hover:text-text-1"
-                >
-                  {tf(key)}
-                </a>
-              ))}
-            </p>
           </div>
         </div>
       </Parallax>

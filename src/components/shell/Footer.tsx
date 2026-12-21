@@ -52,7 +52,7 @@ export async function Footer() {
                   rel="noopener noreferrer"
                   className="text-text-3 transition-colors duration-300 hover:text-text-1"
                 >
-                  {t("cv")} · {t(key)}
+                  {t(key)}
                 </a>
               ))}
             </div>
