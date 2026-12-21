@@ -26,14 +26,6 @@ const SECTIONS = [
   { heading: "Case studies", entries: papers.filter((p) => !p.publication) },
 ];
 
-/** The same four, in the same words, as on the CV. */
-const INTERESTS = [
-  "Privacy-preserving LLM serving",
-  "Agent-aware KV caching",
-  "AI-agent safety",
-  "Low-resource NLP",
-];
-
 const OPEN_QUESTIONS: { q: string; a: string }[] = [
   {
     q: "who owns a refactor?",
@@ -94,13 +86,17 @@ export default async function ResearchPage({
           <p className="mb-4 text-monosm uppercase text-text-3">
             Research interests
           </p>
-          <ul className="grid border-b border-hairline sm:grid-cols-2 sm:gap-x-10">
-            {INTERESTS.map((interest) => (
-              <li key={interest} className="border-t border-hairline py-4 text-bodylg text-text-1">
-                {interest}
-              </li>
-            ))}
-          </ul>
+          <p className="max-w-[58ch] text-bodylg text-text-2">
+            Most of my questions start where a system has to act without the
+            full picture. <strong>Privacy-preserving LLM serving</strong> asks
+            how well you can schedule requests you are not allowed to read.{" "}
+            <strong>Agent-aware KV caching</strong> asks what to keep in memory
+            while an agent waits on a tool. <strong>AI-agent safety</strong>{" "}
+            pulls me in because agents now hold keys and spend money, so I want
+            a limit that holds even when the model is fooled. And{" "}
+            <strong>low-resource NLP</strong> matters to me because a model can
+            understand a Tamil sentence and still fail to name what is in it.
+          </p>
         </Reveal>
       </section>
 
