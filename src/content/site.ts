@@ -35,6 +35,7 @@ export const SOCIAL = {
   linkedin: "https://www.linkedin.com/in/kevinandrewa/",
   x: "https://x.com/beyondaphelion7",
   dailydev: "https://daily.dev/beyondaphelion",
+  wellfound: "https://wellfound.com/u/kevin-andrew-arockia-arasu-1",
 } as const;
 
 /**
