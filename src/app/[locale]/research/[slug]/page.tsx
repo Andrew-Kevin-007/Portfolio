@@ -117,7 +117,7 @@ export default async function PaperPage({
       </Reveal>
 
       <section className="mt-6">
-        <StudyBlocks blocks={paper.blocks} nextLabel="Next" />
+        <StudyBlocks blocks={paper.blocks} nextLabel="Future work" />
       </section>
 
       {/* Next paper */}
