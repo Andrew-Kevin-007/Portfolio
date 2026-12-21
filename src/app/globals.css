@@ -476,19 +476,6 @@ html.lenis, html.lenis body { height: auto; }
   background: transparent;
 }
 
-/* a thread that's alive right now — quiet pulse, no color */
-.live-dot {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--text-3);
-  animation: live-pulse 2.4s ease-in-out infinite;
-}
-@keyframes live-pulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
 
 /* wordmark sheen — a slow light pass in the stone palette */
 .wordmark-sheen {

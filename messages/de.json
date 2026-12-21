@@ -36,14 +36,16 @@
     "heroL1": "Hey,",
     "heroL2": "Ich bin Kevin Andrew",
     "lede": "Ich laufe auf Kaffee, Playlisten und „Was wäre wenn?“ An den meisten Tagen findest du mich beim Designen, Bauen, Recherchieren oder beim Überreden von mir selbst, dass ein neues Nebenprojekt eine gute Idee ist. Wenn eine Idee mich nachts wach hält, lohnt sie sich wahrscheinlich zu bauen.",
-    "selectWork": "Für die Nerds",
-    "ragArticle": "Artikel lesen: Das größte Missverständnis über RAG",
-    "workKeynote": "Wenn du noch hier bist, gefällt dir das hier bestimmt auch",
-    "workKeynoteBody": "Nur ein paar Ecken des Internets, in denen ich lese, schreibe, lerne und ab und zu für ein paar Stunden verschwinde.",
     "featuredTitle": "Featured",
-    "featuredSub": "STEM — Produktionsklone ohne Blast Radius",
-    "featuredShipped": "Eine der Ideen, die wirklich live gegangen sind →",
     "moreWork": "Weitere Arbeiten ansehen →",
+    "latest": {
+      "article": "Artikel",
+      "spelllTalk": "Vortrag auf der SPELLL 2026 über die Low-Resource-Penalty",
+      "springer": "Springer hat das Paper veröffentlicht (CCIS 3283)",
+      "kaigen": "KAIGEN: ein verlustbegrenzter Tresor für KI-Agenten, NEAR-Hackathon",
+      "bestPaper": "Best Paper Award auf der ICCCIoT 2026",
+      "ragArticle": "Das größte Missverständnis über RAG"
+    },
     "manifestoLabel": "Die Schleife",
     "manifesto": "Das Problem bemerken. Es befragen, bis es die Struktur preisgibt. Das System bauen. Aufschreiben. Wiederholen, bis es sich verzinst.",
     "doorsLabel": "Vom Schreibtisch",
@@ -53,8 +55,7 @@
     "doorsResearchBody": "Manche Probleme brauchen mehr als Code. Formale Arbeit zu Provenienz, Inferenz-Scheduling und mehrsprachigen Knowledge Graphs, dazu die offenen Fragen dahinter.",
     "doorsEdithTitle": "edith",
     "doorsEdithBody": "Eine Legion von Machern, die sich selbst am Laufen hält.",
-    "doorsEdithSub": "Bauen. Beitragen. Weiterentwickeln.",
-    "now2": "<b>Zwei Paper</b> 2026: eins bei Springer erschienen, eins bei IEEE angenommen."
+    "doorsEdithSub": "Bauen. Beitragen. Weiterentwickeln."
   },
   "languageNotes": {
     "research": "Meine Forschungsbeiträge erscheinen auf Englisch.",

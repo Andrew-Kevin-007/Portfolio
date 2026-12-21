@@ -36,14 +36,16 @@
     "heroL1": "Hey,",
     "heroL2": "I'm Kevin Andrew",
     "lede": "I run on caffeine, playlists, and \"what if?\" Most days you'll find me designing, building, researching, or convincing myself that starting another side project is a good idea. If an idea keeps me awake at night, it's probably worth building.",
-    "selectWork": "For the nerds",
-    "ragArticle": "Read The Biggest Misconception About RAG",
-    "workKeynote": "If you're still here, you'll probably enjoy these too",
-    "workKeynoteBody": "Just a few corners of the internet where I read, write, learn, and occasionally disappear for a few hours.",
     "featuredTitle": "Featured",
-    "featuredSub": "STEM — cloning production without the blast radius",
-    "featuredShipped": "One of the ideas that actually shipped →",
     "moreWork": "See more work →",
+    "latest": {
+      "article": "Article",
+      "spelllTalk": "Spoke at SPELLL 2026 on the low-resource penalty",
+      "springer": "Springer published that paper (CCIS 3283)",
+      "kaigen": "KAIGEN: a loss-bounded vault for AI agents, NEAR hackathon",
+      "bestPaper": "Best Paper Award at ICCCIoT 2026",
+      "ragArticle": "The biggest misconception about RAG"
+    },
     "manifestoLabel": "It starts with a question",
     "manifesto": "I don't really have a process. I notice something, get obsessed with it for a while, build until it works, write down what I learned, and then accidentally find the next thing to obsess over.",
     "doorsLabel": "From my desk",
@@ -53,8 +55,7 @@
     "doorsResearchBody": "Some problems need more than code. Formal work on provenance, inference scheduling and multilingual knowledge graphs, plus the open questions behind it.",
     "doorsEdithTitle": "edith",
     "doorsEdithBody": "A legion of builders that runs itself.",
-    "doorsEdithSub": "Build. Contribute. Evolve.",
-    "now2": "<b>Two papers</b> in 2026: one published by Springer, one accepted at IEEE."
+    "doorsEdithSub": "Build. Contribute. Evolve."
   },
   "languageNotes": {
     "research": "Research is published in English.",

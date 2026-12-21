@@ -6,13 +6,11 @@ import { DoorMarble } from "./DoorMarble";
 import { WipeText } from "./WipeText";
 
 /**
- * The rooms — navigation and news folded into one object: each room that
- * has a live thread carries it as a pulsing status line, so you don't visit
- * a separate "currently" section to find out what's active right now.
- * edith lives on its own external site, so its door is the one external link
- * in the list, and the one that lights up: hovering it reveals the marble behind
- * the row and wipes edith's gradient across its name. Same dark room as the
- * rest of the house — no contrast banding.
+ * The rooms — the site's three doors. edith lives on its own external site,
+ * so its door is the one external link in the list, and the one that lights
+ * up: hovering it reveals the marble behind the row and wipes edith's gradient
+ * across its name. Same dark room as the rest of the house — no contrast
+ * banding.
  */
 const DOORS = [
   {
@@ -20,7 +18,6 @@ const DOORS = [
     titleKey: "doorsResearchTitle",
     bodyKey: "doorsResearchBody",
     subKey: null,
-    statusKey: "now2",
     external: false,
     marble: false,
   },
@@ -29,7 +26,6 @@ const DOORS = [
     titleKey: "doorsEdithTitle",
     bodyKey: "doorsEdithBody",
     subKey: "doorsEdithSub",
-    statusKey: null,
     external: true,
     marble: true,
   },
@@ -38,7 +34,6 @@ const DOORS = [
     titleKey: "doorsWritingTitle",
     bodyKey: "doorsWritingBody",
     subKey: null,
-    statusKey: null,
     external: false,
     marble: false,
   },
@@ -56,7 +51,7 @@ export async function Doors() {
 
         <div className="mt-10">
           {DOORS.map(
-            ({ href, titleKey, bodyKey, subKey, statusKey, external, marble }, i) => {
+            ({ href, titleKey, bodyKey, subKey, external, marble }, i) => {
               const doorClassName = `group flex items-center justify-between gap-8 border-t border-hairline py-10 transition-colors duration-300 hover:border-hairline-strong${
                 marble ? " door-lit relative isolate" : ""
               }`;
@@ -76,16 +71,6 @@ export async function Doors() {
                     {subKey && (
                       <span className="mt-2 block text-monosm text-text-3">
                         {t(subKey)}
-                      </span>
-                    )}
-                    {statusKey && (
-                      <span className="mt-5 flex items-center gap-2.5 text-monosm text-text-3">
-                        <span className="live-dot" aria-hidden />
-                        <span>
-                          {t.rich(statusKey, {
-                            b: (chunks) => <strong>{chunks}</strong>,
-                          })}
-                        </span>
                       </span>
                     )}
                   </span>

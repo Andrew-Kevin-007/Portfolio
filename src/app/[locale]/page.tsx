@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/sections/Hero";
-import { Highlights } from "@/components/sections/Highlights";
 import { Manifesto } from "@/components/sections/Manifesto";
-import { FeaturedDock } from "@/components/sections/FeaturedDock";
+import { Featured } from "@/components/sections/Featured";
 import { Doors } from "@/components/sections/Doors";
 import { localeAlternates } from "@/lib/seo";
 import { WebSiteJsonLd } from "@/components/shell/PersonJsonLd";
@@ -18,11 +17,9 @@ export async function generateMetadata({
 }
 
 /**
- * Home — one narrative line, one dark room throughout, no competing
- * sections: hero → the loop (the operating philosophy) → the featured film
- * docking into hardware → the rooms (each carrying its own live thread) →
- * highlights ("for the nerds" — the blog aside) → outro. Writing has its
- * own page and isn't duplicated here.
+ * Home — hero → the manifesto (the operating philosophy) → the featured list
+ * (what is new) → the rooms. Writing has its own page and isn't duplicated
+ * here.
  */
 export default async function HomePage({
   params,
@@ -37,9 +34,8 @@ export default async function HomePage({
       <WebSiteJsonLd />
       <Hero />
       <Manifesto />
-      <FeaturedDock />
+      <Featured />
       <Doors />
-      <Highlights />
     </>
   );
 }
