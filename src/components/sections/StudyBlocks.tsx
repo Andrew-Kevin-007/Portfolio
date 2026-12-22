@@ -1,7 +1,7 @@
-import Image from "next/image";
 import type { StudyBlock } from "@/content/work";
 import { Rich } from "@/lib/rich";
 import { Reveal } from "@/components/motion/Reveal";
+import { FigureZoom } from "./FigureZoom";
 
 export function StudyBlocks({
   blocks,
@@ -82,21 +82,12 @@ export function StudyBlocks({
               <Reveal key={i}>
                 <figure>
                   {/* paper graphics are drawn for white, so they keep a white sheet in both themes */}
-                  <a
-                    href={block.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block rounded-2xl border border-hairline bg-white p-3 sm:p-5"
-                  >
-                    <Image
-                      src={block.src}
-                      alt={block.alt}
-                      width={block.width}
-                      height={block.height}
-                      sizes="(max-width: 768px) 92vw, 720px"
-                      className="h-auto w-full"
-                    />
-                  </a>
+                  <FigureZoom
+                    src={block.src}
+                    alt={block.alt}
+                    width={block.width}
+                    height={block.height}
+                  />
                   <figcaption className="mt-3 max-w-[62ch] text-monosm text-text-3">
                     {block.caption}
                   </figcaption>
