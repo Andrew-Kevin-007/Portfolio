@@ -80,13 +80,14 @@ export function StudyBlocks({
           case "figure":
             return (
               <Reveal key={i}>
-                <figure>
+                <figure className={block.screen ? "max-w-[36rem]" : undefined}>
                   {/* paper graphics are drawn for white, so they keep a white sheet in both themes */}
                   <FigureZoom
                     src={block.src}
                     alt={block.alt}
                     width={block.width}
                     height={block.height}
+                    plain={block.screen}
                   />
                   <figcaption className="mt-3 max-w-[62ch] text-monosm text-text-3">
                     {block.caption}

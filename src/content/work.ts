@@ -15,8 +15,19 @@ export type StudyBlock =
   | { kind: "quote"; text: string; cite?: string }
   | { kind: "decision"; title: string; body: string }
   | { kind: "stats"; items: { label: string; value: string; note: string }[] }
-  /** a graph or table from a paper; width and height are the file's own pixels */
-  | { kind: "figure"; src: string; alt: string; caption: string; width: number; height: number }
+  /**
+   * Evidence next to a claim: a graph or table from a paper, or, with `screen`,
+   * a capture of the running system. Width and height are the file's own pixels.
+   */
+  | {
+      kind: "figure";
+      src: string;
+      alt: string;
+      caption: string;
+      width: number;
+      height: number;
+      screen?: boolean;
+    }
   | { kind: "next"; text: string };
 
 export type CaseStudy = {
@@ -146,6 +157,15 @@ export const studies: CaseStudy[] = [
         kind: "decision",
         title: "The PR is the control plane",
         body: "No new portal, no new CLI to learn. STEM runs as a [GitHub App](https://docs.github.com/en/apps) — if the workflow doesn't live where the developer already is, it becomes shelfware. A **scoped IAM** layer and a dashboard make every clone accountable — who asked, what it cost, when it vanished.",
+      },
+      {
+        kind: "figure",
+        src: "/work/stem-pull-request.webp",
+        alt: "Comment by the STEM bot on a GitHub pull request: branch ready in 28 seconds, about $0.11 a day, five columns anonymized",
+        caption: "The comment STEM left on pull request #11 of its public test repository, June 2026.",
+        width: 1279,
+        height: 1095,
+        screen: true,
       },
       { kind: "h2", text: "State" },
       {
