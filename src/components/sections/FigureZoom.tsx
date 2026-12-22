@@ -10,23 +10,20 @@ const MIN_READABLE = 860;
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * A graphic that grows out of the page to its full size and settles back
+ * A paper graphic that grows out of the page to its full size and settles back
  * where it came from. Without JavaScript, or with a modified click, it is a
- * plain link to the file. Paper graphics sit on a white sheet; `plain` leaves
- * the image bare, for captures that bring their own background.
+ * plain link to the file.
  */
 export function FigureZoom({
   src,
   alt,
   width,
   height,
-  plain = false,
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
-  plain?: boolean;
 }) {
   const thumb = useRef<HTMLAnchorElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -105,16 +102,16 @@ export function FigureZoom({
         rel="noopener noreferrer"
         onClick={show}
         aria-haspopup="dialog"
-        className={`block cursor-zoom-in ${
-          plain ? "overflow-hidden rounded-2xl!" : "rounded-2xl! border border-hairline bg-white p-3 sm:p-5"
-        }${open ? " opacity-0" : ""}`}
+        className={`block cursor-zoom-in rounded-2xl! border border-hairline bg-white p-3 sm:p-5${
+          open ? " opacity-0" : ""
+        }`}
       >
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
-          sizes={plain ? "(max-width: 640px) 92vw, 576px" : "(max-width: 768px) 92vw, 720px"}
+          sizes="(max-width: 768px) 92vw, 720px"
           className="h-auto w-full"
         />
       </a>
@@ -135,7 +132,7 @@ export function FigureZoom({
           <div className="relative grid min-h-full w-max min-w-full place-items-center p-4">
             <div
               ref={sheet}
-              className={`origin-top-left ${plain ? "overflow-hidden rounded-2xl" : "rounded-2xl bg-white p-3 sm:p-5"}`}
+              className="origin-top-left rounded-2xl bg-white p-3 sm:p-5"
               style={{ width: sheetWidth }}
             >
               <Image
