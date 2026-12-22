@@ -16,26 +16,49 @@ const LINKS = [
   { href: "/contact", key: "contact" },
 ] as const;
 
+const [FIRST_NAME, LAST_NAME] = NAME.split(" ");
+
+/** How far the last name glides to take the first one's place, in whole device pixels so it lands sharp. */
+function measureGlide(firstName: HTMLElement | null) {
+  if (!firstName) return;
+  const width = firstName.getBoundingClientRect().width;
+  const glide = Math.round(width * devicePixelRatio) / devicePixelRatio;
+  firstName.parentElement?.style.setProperty("--glide", `${-glide}px`);
+}
+
 export function Nav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [away, setAway] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const firstName = useRef<HTMLSpanElement>(null);
   const lastY = useRef(0);
 
-  // Hide on scroll down, spring back on scroll up
+  // The links leave on scroll down and return on scroll up; the name stays. It
+  // shortens as they first leave and is full again only at the top of the page.
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
       if (y > lastY.current && y > 140) setHidden(true);
       else setHidden(false);
+      setAway((was) => y > 140 || (was && y > 24));
       lastY.current = y;
     };
+    // a reload or a language change can start partway down the page
+    lastY.current = window.scrollY;
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const measure = () => measureGlide(firstName.current);
+    measure();
+    void document.fonts.ready.then(measure);
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
 
   // Close the overlay on navigation + lock scroll while open
@@ -82,80 +105,71 @@ export function Nav() {
     <>
       <header
         onFocusCapture={() => setHidden(false)}
-        className="fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-        style={{
-          transform: hidden && !open ? "translateY(-100%)" : "translateY(0)",
-        }}
+        data-hidden={(hidden && !open) || undefined}
+        data-away={away || undefined}
+        className="site-bar pointer-events-none fixed inset-x-0 top-0 z-40"
       >
-        <div
-          className="border-b transition-colors duration-500"
-          style={{
-            borderColor: scrolled && !open ? "var(--hairline)" : "transparent",
-            background:
-              scrolled && !open
-                ? "color-mix(in srgb, var(--bg) 82%, transparent)"
-                : "transparent",
-            backdropFilter: scrolled && !open ? "blur(12px)" : "none",
-            WebkitBackdropFilter: scrolled && !open ? "blur(12px)" : "none",
-          }}
-        >
-          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 lg:px-10">
-            <Link
-              href="/"
-              onNavigate={() => setOpen(false)}
-              className="text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
-              aria-label={t("home")}
-            >
-              {NAME}
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 lg:px-10">
+          <Link
+            href="/"
+            onNavigate={() => setOpen(false)}
+            className="pointer-events-auto text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
+            aria-label={t("home")}
+          >
+            <span ref={firstName} className="site-bar__first-name">
+              {FIRST_NAME}{" "}
+            </span>
+            <span className="site-bar__last-name">
+              {LAST_NAME}
               <span className="text-text-3">.</span>
-            </Link>
+            </span>
+          </Link>
 
-            {/* Desktop */}
-            <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-              {LINKS.map(({ href, key }) => (
-                <Magnetic key={key}>
-                  <Link
-                    href={href}
-                    aria-current={isActive(href) ? "page" : undefined}
-                    className={`text-[0.95rem] leading-normal transition-colors duration-300 ${
-                      isActive(href)
-                        ? "text-text-1"
-                        : "text-text-3 hover:text-text-1"
-                    }`}
-                  >
-                    {t(key)}
-                  </Link>
-                </Magnetic>
-              ))}
-              <span className="mx-1 h-3.5 w-px bg-hairline-strong" aria-hidden />
-              <LocaleSwitch />
-              <ThemeToggle />
-            </nav>
+          {/* Desktop */}
+          <nav className="site-bar__links pointer-events-auto hidden items-center gap-7 md:flex" aria-label="Primary">
+            {LINKS.map(({ href, key }) => (
+              <Magnetic key={key}>
+                <Link
+                  href={href}
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className={`text-[0.95rem] leading-normal transition-colors duration-300 ${
+                    isActive(href)
+                      ? "text-text-1"
+                      : "text-text-3 hover:text-text-1"
+                  }`}
+                >
+                  {t(key)}
+                </Link>
+              </Magnetic>
+            ))}
+            <span className="mx-1 h-3.5 w-px bg-hairline-strong" aria-hidden />
+            <LocaleSwitch />
+            <ThemeToggle />
+          </nav>
 
-            {/* Mobile trigger */}
-            <div className="flex items-center gap-3 md:hidden">
-              <button
-                ref={menuButton}
-                onClick={() => setOpen((v) => !v)}
-                aria-controls="mobile-menu"
-                aria-expanded={open}
-                aria-label={open ? t("close") : t("menu")}
-                className="flex h-9 w-9 flex-col items-center justify-center gap-[5px]"
-              >
-                <span
-                  className="block h-px w-5 bg-text-1 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    transform: open ? "translateY(3px) rotate(45deg)" : "none",
-                  }}
-                />
-                <span
-                  className="block h-px w-5 bg-text-1 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    transform: open ? "translateY(-3px) rotate(-45deg)" : "none",
-                  }}
-                />
-              </button>
-            </div>
+          {/* Mobile trigger */}
+          <div className="site-bar__links pointer-events-auto flex items-center gap-3 md:hidden">
+            <button
+              ref={menuButton}
+              onClick={() => setOpen((v) => !v)}
+              aria-controls="mobile-menu"
+              aria-expanded={open}
+              aria-label={open ? t("close") : t("menu")}
+              className="flex h-9 w-9 flex-col items-center justify-center gap-[5px]"
+            >
+              <span
+                className="block h-px w-5 bg-text-1 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{
+                  transform: open ? "translateY(3px) rotate(45deg)" : "none",
+                }}
+              />
+              <span
+                className="block h-px w-5 bg-text-1 transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{
+                  transform: open ? "translateY(-3px) rotate(-45deg)" : "none",
+                }}
+              />
+            </button>
           </div>
         </div>
       </header>

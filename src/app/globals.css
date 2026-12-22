@@ -208,6 +208,57 @@ html.lenis, html.lenis body { height: auto; }
 .pill:active { transform: translateY(0) scale(0.98); }
 .pill-ghost:hover { border-color: var(--text-3); transform: translateY(-1px); }
 
+/* the bar (Nav.tsx): the name stays, the links leave on scroll down, and in the
+   same movement the last name glides over the first, wiping it away. Nothing
+   here changes layout, so no frame waits on it. */
+.site-bar { --leave: 0.85s cubic-bezier(0.45, 0, 0.15, 1); }
+.site-bar__links { transition: transform var(--leave), opacity var(--leave); }
+.site-bar[data-hidden] .site-bar__links {
+  transform: translateY(-4rem);
+  opacity: 0;
+}
+.site-bar__first-name,
+.site-bar__last-name {
+  display: inline-block;
+  white-space: pre;
+}
+.site-bar__first-name {
+  clip-path: inset(0);
+  transition: clip-path var(--leave), opacity var(--leave);
+}
+.site-bar__last-name {
+  will-change: transform;
+  transition: transform var(--leave);
+}
+.site-bar[data-away] .site-bar__first-name {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+.site-bar[data-away] .site-bar__last-name { transform: translateX(var(--glide)); }
+
+/* the page dissolves into its own colour before it reaches the bar: no edge,
+   and nothing to see at the top of a page */
+.site-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7.5rem;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 40%,
+    color-mix(in srgb, var(--bg) 86%, transparent) 52%,
+    color-mix(in srgb, var(--bg) 50%, transparent) 68%,
+    color-mix(in srgb, var(--bg) 16%, transparent) 84%,
+    transparent
+  );
+  transition: transform var(--leave);
+}
+/* from here the name has the margin to itself; below, it needs the haze */
+@media (min-width: 64rem) {
+  .site-bar[data-hidden]::before { transform: translateY(-100%); }
+}
+
 /* ---------- motion ---------- */
 
 .page-enter {
@@ -476,6 +527,57 @@ html.lenis, html.lenis body { height: auto; }
   background: transparent;
 }
 
+
+/* theme switch: the rays fold in while the sun's disc swells into the moon,
+   which turns into place; the other way round for sunrise. Dark shows the sun,
+   light shows the moon: the icon is where a click takes you. */
+.theme-icon > * {
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+.theme-icon__disc {
+  vector-effect: non-scaling-stroke;
+}
+.theme-icon__moon,
+:root[data-theme="light"] .theme-icon__disc,
+:root[data-theme="light"] .theme-icon__rays {
+  opacity: 0;
+}
+.theme-icon__moon {
+  transform: rotate(-70deg) scale(0.5);
+}
+:root[data-theme="light"] .theme-icon__disc {
+  transform: scale(1.85);
+}
+:root[data-theme="light"] .theme-icon__rays {
+  transform: rotate(60deg) scale(0.4);
+}
+:root[data-theme="light"] .theme-icon__moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* sunrise and sunset (ThemeToggle.tsx): the arriving page is always the layer
+   on top, masked by the circle of daylight. Turning light, it shows inside the
+   circle; turning dark, outside it. The frozen page below is never cut. The
+   edge is soft, and softer as it grows: a hard one looks faceted at speed. The
+   browser's own move-and-resize of the group has nothing to do, so it is off. */
+@property --daylight { syntax: "<length>"; inherits: false; initial-value: 0px; }
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-theme="light"]::view-transition-new(root) {
+  mask-image: radial-gradient(circle at var(--sun), #000 calc(var(--daylight) * 0.92 - 1px), transparent var(--daylight));
+}
+:root[data-theme="dark"]::view-transition-new(root) {
+  mask-image: radial-gradient(circle at var(--sun), transparent calc(var(--daylight) * 0.92 - 1px), #000 var(--daylight));
+}
+:root[data-theme-shift] *:not(.theme-icon > *) {
+  transition: none !important;
+}
 
 /* wordmark sheen — a slow light pass in the stone palette */
 .wordmark-sheen {
