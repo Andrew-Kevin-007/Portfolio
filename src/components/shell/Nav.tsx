@@ -113,7 +113,7 @@ export function Nav() {
           <Link
             href="/"
             onNavigate={() => setOpen(false)}
-            className="pointer-events-auto text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
+            className="site-bar__name pointer-events-auto text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
             aria-label={t("home")}
           >
             <span ref={firstName} className="site-bar__first-name">

@@ -557,22 +557,32 @@ html.lenis, html.lenis body { height: auto; }
   transform: none;
 }
 
+/* a change of language (languageChange.ts): the old words leave, then the new
+   ones arrive. Together they would read as a double exposure. The name is the
+   same in both, so it is its own layer and never blinks. */
+::view-transition { background: var(--bg); }
+::view-transition-old(root) { animation: 0.14s ease-in both words-out; }
+::view-transition-new(root) { animation: 0.3s 0.12s ease-out both words-in; }
+:root:not([data-theme-shift]) .site-bar__name { view-transition-name: site-name; }
+@keyframes words-out { to { opacity: 0; } }
+@keyframes words-in { from { opacity: 0; } }
+
 /* sunrise and sunset (ThemeToggle.tsx): the arriving page is always the layer
    on top, masked by the circle of daylight. Turning light, it shows inside the
    circle; turning dark, outside it. The frozen page below is never cut. The
    edge is soft, and softer as it grows: a hard one looks faceted at speed. The
    browser's own move-and-resize of the group has nothing to do, so it is off. */
 @property --daylight { syntax: "<length>"; inherits: false; initial-value: 0px; }
-::view-transition-group(root),
-::view-transition-old(root),
-::view-transition-new(root) {
+:root[data-theme-shift]::view-transition-group(root),
+:root[data-theme-shift]::view-transition-old(root),
+:root[data-theme-shift]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-:root[data-theme="light"]::view-transition-new(root) {
+:root[data-theme-shift][data-theme="light"]::view-transition-new(root) {
   mask-image: radial-gradient(circle at var(--sun), #000 calc(var(--daylight) * 0.92 - 1px), transparent var(--daylight));
 }
-:root[data-theme="dark"]::view-transition-new(root) {
+:root[data-theme-shift][data-theme="dark"]::view-transition-new(root) {
   mask-image: radial-gradient(circle at var(--sun), transparent calc(var(--daylight) * 0.92 - 1px), #000 var(--daylight));
 }
 :root[data-theme-shift] *:not(.theme-icon > *) {

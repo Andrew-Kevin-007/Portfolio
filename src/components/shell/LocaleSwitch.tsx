@@ -1,7 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "next/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
+import { changeLanguage } from "@/lib/languageChange";
 
 export function LocaleSwitch() {
   const locale = useLocale();
@@ -9,9 +11,20 @@ export function LocaleSwitch() {
   const router = useRouter();
   const pathname = usePathname();
 
+  // The page's own address. next-intl's router would go through /en/…, a redirect.
+  const addressIn = (next: "en" | "de") =>
+    getPathname({ href: pathname, locale: next });
+
   const switchTo = (next: "en" | "de") => {
     if (next === locale) return;
-    router.replace(pathname, { locale: next });
+    changeLanguage(next, () =>
+      router.replace(addressIn(next), { scroll: false })
+    );
+  };
+
+  // Fetched as the pointer arrives, so the click has nothing to wait for.
+  const prepare = (next: "en" | "de") => {
+    if (next !== locale) router.prefetch(addressIn(next));
   };
 
   return (
@@ -25,6 +38,8 @@ export function LocaleSwitch() {
           {i > 0 && <span className="text-text-3/50">/</span>}
           <button
             onClick={() => switchTo(l)}
+            onPointerEnter={() => prepare(l)}
+            onFocus={() => prepare(l)}
             aria-current={locale === l ? "true" : undefined}
             className={
               locale === l

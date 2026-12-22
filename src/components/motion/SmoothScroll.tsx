@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { keepPlace, landLanguageChange } from "@/lib/languageChange";
 
 declare global {
   interface Window {
@@ -12,6 +13,8 @@ declare global {
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+
+  useLayoutEffect(keepPlace, [pathname]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -38,7 +41,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // A new page starts at its top; the same page in the other language stays put.
   useEffect(() => {
+    if (landLanguageChange()) return;
     if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
     else window.scrollTo(0, 0);
   }, [pathname]);
