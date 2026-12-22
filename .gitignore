@@ -11,3 +11,4 @@ next-env.d.ts
 .bridge
 .claude/settings.local.json
 /kevinandrew-site/
+/CLAUDE.md
