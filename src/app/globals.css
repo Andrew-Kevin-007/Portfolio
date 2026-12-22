@@ -557,13 +557,27 @@ html.lenis, html.lenis body { height: auto; }
   transform: none;
 }
 
-/* a change of language (languageChange.ts): the old words leave, then the new
-   ones arrive. Together they would read as a double exposure. The name is the
-   same in both, so it is its own layer and never blinks. */
+/* a change of language (languageChange.ts): every part glides to its new
+   place on its own layer. What reads the same stays solid; the rest melts into
+   its translation, the old words mostly gone before the new ones are read. */
 ::view-transition { background: var(--bg); }
-::view-transition-old(root) { animation: 0.14s ease-in both words-out; }
-::view-transition-new(root) { animation: 0.3s 0.12s ease-out both words-in; }
-:root:not([data-theme-shift]) .site-bar__name { view-transition-name: site-name; }
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.4s; }
+::view-transition-old(.words),
+::view-transition-new(.words),
+::view-transition-old(.same),
+::view-transition-new(.same) {
+  width: auto;
+  height: auto;
+}
+::view-transition-old(.words) { animation: 0.22s ease-out both words-out; }
+::view-transition-new(.words) { animation: 0.38s 0.14s ease-out both words-in; }
+::view-transition-old(.same) { animation: none; opacity: 0; }
+::view-transition-new(.same) { animation: none; }
 @keyframes words-out { to { opacity: 0; } }
 @keyframes words-in { from { opacity: 0; } }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -36,6 +36,9 @@ export function Nav() {
   const firstName = useRef<HTMLSpanElement>(null);
   const lastY = useRef(0);
 
+  // A language change draws the bar partway down the page: the name is short from its first frame.
+  useLayoutEffect(() => setAway(window.scrollY > 140), []);
+
   // The links leave on scroll down and return on scroll up; the name stays. It
   // shortens as they first leave and is full again only at the top of the page.
   useEffect(() => {
@@ -46,9 +49,7 @@ export function Nav() {
       setAway((was) => y > 140 || (was && y > 24));
       lastY.current = y;
     };
-    // a reload or a language change can start partway down the page
     lastY.current = window.scrollY;
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -113,7 +114,7 @@ export function Nav() {
           <Link
             href="/"
             onNavigate={() => setOpen(false)}
-            className="site-bar__name pointer-events-auto text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
+            className="pointer-events-auto text-body text-text-1 transition-opacity duration-300 hover:opacity-70"
             aria-label={t("home")}
           >
             <span ref={firstName} className="site-bar__first-name">
