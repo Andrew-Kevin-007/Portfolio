@@ -19,8 +19,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
  * script has to be added here first, or the browser will block it.
  * HSTS is already sent by the host (Vercel), so it is not repeated here.
  */
+const dev = process.env.NODE_ENV === "development";
 // React's dev build uses eval() to rebuild stack traces; production never does.
-const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+const devEval = dev ? " 'unsafe-eval'" : "";
 
 const csp = [
   "default-src 'self'",
@@ -35,7 +36,8 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  // localhost has no https to upgrade to: there it breaks redirected requests, such as the switch back to English
+  ...(dev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
@@ -68,6 +70,14 @@ const nextConfig: NextConfig = {
   // hard 500 on every share card. Trace it explicitly.
   outputFileTracingIncludes: {
     "/[locale]/opengraph-image": ["./src/fonts/google-sans-flex-og.woff"],
+  },
+  // The scheduling project moved from Work to its paper's page; old links and search results follow it.
+  async redirects() {
+    return ["", "/de"].map((locale) => ({
+      source: `${locale}/work/cb-sjf-work`,
+      destination: `${locale}/research/content-blind-scheduling`,
+      permanent: true,
+    }));
   },
   // The heavy public assets (marble textures, After Hours loops) are not fingerprinted, so by default every repeat visit
   // revalidates them. A week of caching: a replaced file under the same name
