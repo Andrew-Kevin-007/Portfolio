@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Nav } from "@/components/shell/Nav";
 import { Footer } from "@/components/shell/Footer";
+import { ThemeScript } from "@/components/shell/ThemeScript";
 import { PersonJsonLd } from "@/components/shell/PersonJsonLd";
 import { NAME, SITE_URL } from "@/content/site";
 import "../globals.css";
@@ -70,10 +71,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Runs before paint so the stored/preferred theme applies with no flash —
-// the <html> tag below still needs a default for the no-JS/pre-hydration case.
-const THEME_INIT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
-
 export default async function LocaleLayout({
   children,
   params,
@@ -93,7 +90,7 @@ export default async function LocaleLayout({
       className={`${sans.variable} ${mono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <ThemeScript />
       </head>
       <body>
         <PersonJsonLd />
